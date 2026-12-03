@@ -1,7 +1,7 @@
 """
 ISM2411 Capstone — [Retail Store Sales] Analysis
 Author: [Grant Stokes]
-Date:   [Submission Date]
+Date:   [12/3/2026]
 
 Business Questions:
   1. [Which category drives the most revenue, and is it the same in every region?]
@@ -9,7 +9,10 @@ Business Questions:
   3. [Do Corporate customers place bigger orders than Consumers?]
 
 AI Disclosure: [What, if anything, you used AI for]
-Used it for helping with github 
+Used Gimmini for helping with github , also used it to help write the pdf by giving me a template to 
+go off and and deal with trial and error issue i was having with the 3rd question and the x-axis being 
+to compressed as well as getting help with the key and the different colors, all code besides 3 lines was written
+by hand while also using the VS code suggestions. 
 """
 
 import pandas as pd
@@ -102,12 +105,12 @@ plt.show()
 #monthly sales do not show a clear seasonal pattern, however we see increased sales in the months of November and December, which could be attributed to holiday shopping.
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # [Which category drives the most revenue, and is it the same in every region?]
-category_revenue = df.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
+category_revenue_per_region = df.groupby(["region", "product_category"])["revenue"].sum().unstack()
 fig, ax = plt.subplots(figsize=(12, 6))
-plt.title("Revenue by Product Category")
-plt.xlabel("Product Category")
-plt.ylabel("Total Revenue")
-plt.bar(category_revenue.index, category_revenue.values)
+category_revenue_per_region.plot(kind="bar", ax=ax, rot=0)
+plt.title("Revenue by Product Category Across Regions")
+plt.xlabel("Region")
+plt.ylabel("Total Revenue ($)")
 plt.tight_layout()
 plt.savefig("charts/category_revenue.png", dpi=150, bbox_inches="tight")
 plt.show()
