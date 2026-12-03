@@ -115,7 +115,7 @@ plt.tight_layout()
 plt.savefig("charts/category_revenue.png", dpi=150, bbox_inches="tight")
 plt.show()
 # [The category that drives the most revenue is Electronics, followed by Furniture and Office Supplies. This trend is consistent across all regions.]
-
+# most regions show a similar pattern however the west region has higher revenue in electronics and furniture compared to the other regions. 
 # ── 8. SAVE CLEAN DATA ────────────────────────────────────────
 df.to_csv("data/clean_data.csv", index=False)
 print("\nCapstone complete. Clean data saved to data/clean_data.csv")
