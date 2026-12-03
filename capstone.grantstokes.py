@@ -103,10 +103,10 @@ plt.show()
 # ── 7. BUSINESS QUESTION 3 ────────────────────────────────────
 # [Which category drives the most revenue, and is it the same in every region?]
 category_revenue = df.groupby("product_category")["revenue"].sum().sort_values(ascending=False)
+fig, ax = plt.subplots(figsize=(12, 6))
 plt.title("Revenue by Product Category")
 plt.xlabel("Product Category")
 plt.ylabel("Total Revenue")
-plt.tick_params(rotation=30, ha="right")
 plt.bar(category_revenue.index, category_revenue.values)
 plt.tight_layout()
 plt.savefig("charts/category_revenue.png", dpi=150, bbox_inches="tight")
