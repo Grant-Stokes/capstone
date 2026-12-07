@@ -1,4 +1,4 @@
-# ISM2411 Capstone — [Your Dataset] Analysis
+# ISM2411 Capstone — [Retail] Analysis
 
 [![Capstone video](https://img.youtube.com/vi/59oXcSPiqjU/0.jpg)](https://www.youtube.com/watch?v=59oXcSPiqjU)
 
